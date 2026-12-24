@@ -71,4 +71,12 @@ cp 01_Code/Oil_Level_Monitor_Code/src/secrets.h.example 01_Code/Oil_Level_Monito
 cp 01_Code/Oil_Monitor_Indoor_Display/src/secrets.h.example 01_Code/Oil_Monitor_Indoor_Display/src/secrets.h
 ```
 
+센서(1호기)는 비밀값을 펌웨어에 넣지 않고 보드(NVS)에 저장합니다. 펌웨어를 USB로 올린 뒤 한 번, 또는 값을 바꿀 때 `01_Code/Oil_Level_Monitor_Code`에서 실행합니다 (원격 업데이트 후에는 필요 없음):
+
+```powershell
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" tools\provision.py
+```
+
+디스플레이(2호기) 펌웨어에는 Wi-Fi 비밀번호가 들어 있으므로 `firmware.bin`을 공개하지 마세요.
+
 ---
